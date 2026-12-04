@@ -1,9 +1,17 @@
-import type { PaperDefinition, ReviewScene } from '../types';
+import type { PaperDefinition, Region, ReviewScene } from '../types';
+
+const area = (left: number, top: number, right: number, bottom: number): Region => [
+  left / 612,
+  top / 792,
+  right / 612,
+  bottom / 792,
+];
 
 const asset = (name: string) => `papers/consistent-hashing/${name}`;
 const scenes = [
   {
     id: 'start',
+    roi: area(65, 65, 550, 215),
     page: 1,
     chapter: '논문 소개',
     label: 'STOC 1997',
@@ -15,6 +23,11 @@ const scenes = [
   },
   {
     id: 'problem',
+    roi: area(310, 65, 565, 290),
+    emphasis: [
+      { kind: 'box' as const, rect: area(316, 117, 557, 156) },
+      { kind: 'box' as const, rect: area(316, 257, 557, 285) },
+    ],
     page: 2,
     chapter: '문제',
     label: 'SECTION 1.2',
@@ -29,6 +42,11 @@ const scenes = [
   },
   {
     id: 'trees',
+    roi: area(310, 48, 565, 300),
+    emphasis: [
+      { kind: 'box' as const, rect: area(316, 77, 557, 125) },
+      { kind: 'box' as const, rect: area(316, 217, 557, 265) },
+    ],
     page: 3,
     chapter: '랜덤 트리',
     label: 'SECTION 3',
@@ -39,7 +57,9 @@ const scenes = [
   },
   {
     id: 'hash-problem',
-    page: 5,
+    roi: area(310, 235, 565, 310),
+    emphasis: [{ kind: 'box' as const, rect: area(316, 257, 557, 285) }],
+    page: 2,
     chapter: '안정 해시',
     label: 'SECTION 4',
     title: '서버가 바뀌어도 배정을 안정적으로',
@@ -49,6 +69,11 @@ const scenes = [
   },
   {
     id: 'properties',
+    roi: area(47, 65, 302, 305),
+    emphasis: [
+      { kind: 'box' as const, rect: area(53, 167, 294, 225) },
+      { kind: 'box' as const, rect: area(53, 237, 294, 285) },
+    ],
     page: 6,
     chapter: '안정 해시',
     label: 'SECTION 4.1',
@@ -65,6 +90,11 @@ const scenes = [
   },
   {
     id: 'construction',
+    roi: area(310, 458, 565, 620),
+    emphasis: [
+      { kind: 'box' as const, rect: area(316, 482, 557, 547) },
+      { kind: 'box' as const, rect: area(316, 548, 557, 590) },
+    ],
     page: 6,
     chapter: '안정 해시',
     label: 'SECTION 4.2',
@@ -75,6 +105,8 @@ const scenes = [
   },
   {
     id: 'implementation',
+    roi: area(47, 470, 302, 635),
+    emphasis: [{ kind: 'box' as const, rect: area(53, 532, 294, 560) }],
     page: 7,
     chapter: '구현',
     label: 'SECTION 4.3',
@@ -85,6 +117,8 @@ const scenes = [
   },
   {
     id: 'combined',
+    roi: area(310, 45, 565, 215),
+    emphasis: [{ kind: 'box' as const, rect: area(316, 116, 557, 185) }],
     page: 8,
     chapter: '기법 결합',
     label: 'SECTION 5',
@@ -95,6 +129,11 @@ const scenes = [
   },
   {
     id: 'faults',
+    roi: area(310, 320, 565, 475),
+    emphasis: [
+      { kind: 'box' as const, rect: area(316, 345, 557, 385) },
+      { kind: 'box' as const, rect: area(316, 402, 557, 432) },
+    ],
     page: 9,
     chapter: '장애와 한계',
     label: 'SECTION 7',
@@ -105,6 +144,8 @@ const scenes = [
   },
   {
     id: 'review',
+    roi: area(47, 550, 302, 650),
+    emphasis: [{ kind: 'box' as const, rect: area(53, 583, 294, 630) }],
     page: 10,
     chapter: '복습',
     label: '생각해 보기',
