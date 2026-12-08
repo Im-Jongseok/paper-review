@@ -34,6 +34,11 @@ export interface PaperScene extends SceneText {
     weightsGB: number[];
     stacks: { name: string; capacityGB: number }[];
   };
+  latencyExample?: {
+    firstTokenSeconds: number;
+    outputTokens: number;
+    tokenIntervalMs: number;
+  };
   opening?: boolean;
   focus?: boolean;
   panTop?: number;

@@ -1,4 +1,5 @@
 import { StackCapacityExample } from '../../features/paper/StackCapacityExample';
+import { DecodeLatencyExample } from '../../features/paper/DecodeLatencyExample';
 import { usePimStep } from '../../features/industry/pim/context';
 import { PIM_EXPLANATION, pimMode } from '../../features/industry/pim/model';
 import { useEffect, useRef } from 'react';
@@ -90,6 +91,9 @@ export function ExplanationPanel({
       </div>
       {scene.kind === 'paper' && scene.capacityExample && !page && (
         <StackCapacityExample key={scene.id} example={scene.capacityExample} />
+      )}
+      {scene.kind === 'paper' && scene.latencyExample && !page && (
+        <DecodeLatencyExample example={scene.latencyExample} />
       )}
       {scene.kind === 'industry' && !page ? <IndustryDetails scene={scene} /> : null}
       <section

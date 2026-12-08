@@ -1,0 +1,49 @@
+.interpretation:has(.decode-latency) {
+  justify-content: safe center;
+}
+.decode-latency {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: #4e6574;
+  font-size: 13px;
+  line-height: 1.65;
+  flex-shrink: 0;
+  word-break: keep-all;
+}
+.decode-latency figcaption {
+  color: #7a8c99;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+.decode-latency-flow {
+  list-style: none;
+  padding: 0 0 0 12px;
+  margin: 0 0 14px;
+  border-left: 2px solid var(--highlight);
+}
+.decode-latency-flow li,
+.decode-latency-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.decode-latency-flow li + li {
+  margin-top: 9px;
+}
+.decode-latency strong {
+  white-space: nowrap;
+}
+.decode-latency-total strong {
+  color: var(--accent);
+  font-size: 16px;
+}
+.decode-latency-formula {
+  margin-top: 6px;
+}
+.decode-latency-assumption {
+  color: #7a8c99;
+  font-size: 11px;
+  margin-top: 3px;
+}
